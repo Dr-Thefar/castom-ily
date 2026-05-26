@@ -1,0 +1,308 @@
+---
+import Base from '../layouts/Base.astro';
+import Wordmark from '../components/Wordmark.astro';
+import PawPrint from '../components/PawPrint.astro';
+
+const TG_PLACEHOLDER = 'https://t.me/castom_ily'; // P-02 заглушка
+const SPOTS_LEFT = 4; // P-08 заглушка
+const SPOTS_TOTAL = 6; // P-06 заглушка
+const START_TIME = '12:00'; // P-07 заглушка
+const DURATION = '~3 часа'; // P-05 заглушка
+const ADDRESS = 'Воронеж, адрес уточняется'; // P-01 заглушка
+
+const steps = [
+  { n: 1, text: 'Приходишь со своей собакой и любимой однотонной футболкой' },
+  { n: 2, text: 'Знакомимся с собаками, выбираем краски' },
+  { n: 3, text: 'Готовим лапки — отпечатки на ткани' },
+  { n: 4, text: 'Дорисовываешь композицию вместе с автором' },
+  { n: 5, text: 'Закрепляем краску, фотографируем результат' },
+  { n: 6, text: 'Уходишь домой с готовой вещью' },
+];
+
+const included = [
+  'Все материалы для росписи',
+  'Краски, безопасные для лапок и для кожи',
+  'Фартук, чистая зона для собаки',
+  'Несколько фото процесса',
+  'Чай и печенье 🐾',
+];
+
+const faqs = [
+  {
+    q: 'Краска безопасна для собаки?',
+    a: 'Да. Водная основа, гипоаллергенная. Смывается обычной водой сразу после.',
+  },
+  {
+    q: 'Какая собака подойдёт?',
+    a: 'Любая воспитанная, на поводке, с актуальными прививками. Размер не важен.',
+  },
+  {
+    q: 'А если моя собака испугается?',
+    a: 'Не настаиваем. Не пошло — возвращаем предоплату.',
+  },
+  {
+    q: 'Я не умею рисовать.',
+    a: 'И не нужно. Главное — лапки. Остальное покажем.',
+  },
+  {
+    q: 'Можно без собаки?',
+    a: 'Нет. Без собаки нет смысла.',
+  },
+  {
+    q: 'Что приносить?',
+    a: 'Однотонную хлопковую вещь: футболку, худи, шоппер. Светлая лучше держит цвет.',
+  },
+];
+---
+
+<Base>
+  <!-- HEADER -->
+  <header class="container-narrow pt-6 pb-2 flex items-center justify-between">
+    <a href={import.meta.env.BASE_URL} class="text-bordo hover:text-bordo-dark transition-colors">
+      <Wordmark size="md" />
+    </a>
+    <a href={TG_PLACEHOLDER} class="hidden sm:inline-flex btn-primary text-sm py-3 px-5">
+      Записаться
+    </a>
+  </header>
+
+  <!-- HERO -->
+  <section class="container-narrow pt-10 pb-20 sm:pt-16 sm:pb-28">
+    <div class="grid lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-7">
+        <div class="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold uppercase tracking-widest text-bordo mb-6">
+          <PawPrint class="w-4 h-4" />
+          <span>Воронеж · 14 июня 2026</span>
+        </div>
+        <h1 class="font-display text-5xl sm:text-7xl font-bold leading-[1.05] tracking-tight mb-6">
+          Твоя собака —<br />
+          <span class="text-bordo">соавтор</span> твоей футболки.
+        </h1>
+        <p class="text-lg sm:text-xl text-ink/75 mb-8 max-w-xl">
+          Приходишь со своей собакой и футболкой.
+          Уходишь с вещью, которой больше ни у кого нет.
+        </p>
+        <div class="flex flex-wrap items-center gap-4 mb-6">
+          <a href={TG_PLACEHOLDER} class="btn-primary">
+            Записаться на 14 июня →
+          </a>
+          <div class="text-sm text-ink/60">
+            <span class="font-semibold text-bordo">осталось {SPOTS_LEFT}</span> из {SPOTS_TOTAL} мест
+          </div>
+        </div>
+        <div class="flex items-baseline gap-6 text-sm text-ink/60">
+          <div>
+            <span class="font-display text-2xl font-bold text-ink">3 500 ₽</span>
+            <span class="ml-1">за пару (ты + твой пёс)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- HERO ART (placeholder вместо фото) -->
+      <div class="lg:col-span-5">
+        <div class="relative aspect-square bg-cream rounded-3xl border-2 border-ink/10 overflow-hidden">
+          <!-- бордовые лапки разбросаны как «отпечатки на футболке» -->
+          <PawPrint class="absolute w-20 h-20 text-bordo top-[12%] left-[20%] -rotate-12 opacity-90" />
+          <PawPrint class="absolute w-16 h-16 text-bordo top-[40%] right-[18%] rotate-12 opacity-80" />
+          <PawPrint class="absolute w-24 h-24 text-bordo bottom-[15%] left-[35%] rotate-3 opacity-95" />
+          <PawPrint class="absolute w-12 h-12 text-bordo top-[60%] left-[12%] rotate-45 opacity-60" />
+          <PawPrint class="absolute w-14 h-14 text-bordo bottom-[8%] right-[12%] -rotate-12 opacity-70" />
+          <div class="absolute bottom-3 left-3 right-3 placeholder-block rounded-xl p-3 text-xs text-center">
+            <span class="placeholder-tag">P-10</span>
+            <span class="ml-2">здесь будет фото готовой футболки с лапками</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ЧТО ЭТО -->
+  <section class="bg-ink text-cream py-20 sm:py-28">
+    <div class="container-narrow">
+      <h2 class="h-section mb-12 text-cream">Что это</h2>
+      <div class="grid sm:grid-cols-3 gap-8">
+        <div class="space-y-3">
+          <PawPrint class="w-10 h-10 text-bordo-light" />
+          <h3 class="font-display text-2xl font-semibold">Со своей собакой</h3>
+          <p class="text-cream/70">Твой пёс — соавтор. Без него не приходи.</p>
+        </div>
+        <div class="space-y-3">
+          <div class="w-10 h-10 rounded-full bg-bordo-light"></div>
+          <h3 class="font-display text-2xl font-semibold">Безопасные краски</h3>
+          <p class="text-cream/70">На водной основе. Смываются сразу после.</p>
+        </div>
+        <div class="space-y-3">
+          <div class="w-10 h-10 border-2 border-cream"></div>
+          <h3 class="font-display text-2xl font-semibold">Уникальная вещь</h3>
+          <p class="text-cream/70">Другой такой собаки нет — значит, и футболки тоже.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- КАК ПРОХОДИТ -->
+  <section class="container-narrow py-20 sm:py-28">
+    <h2 class="h-section mb-12">Как проходит</h2>
+    <ol class="space-y-6">
+      {steps.map((s) => (
+        <li class="flex gap-6 sm:gap-8 items-start">
+          <div class="font-display text-4xl sm:text-6xl font-bold text-bordo leading-none w-12 sm:w-20 flex-shrink-0">
+            {String(s.n).padStart(2, '0')}
+          </div>
+          <div class="pt-2 sm:pt-4 text-lg sm:text-xl text-ink/85 border-t border-ink/10 flex-1 pb-6">
+            {s.text}
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <!-- ГАЛЕРЕЯ (placeholder) -->
+  <section class="container-narrow pb-20 sm:pb-28">
+    <h2 class="h-section mb-8">Как это выглядит</h2>
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+      {Array.from({ length: 4 }).map((_, i) => (
+        <div class="aspect-square placeholder-block rounded-xl flex flex-col items-center justify-center gap-2 p-4 text-center">
+          <PawPrint class="w-10 h-10 opacity-40" />
+          <span class="placeholder-tag">P-09</span>
+          <span class="text-xs">фото {i + 1}</span>
+        </div>
+      ))}
+    </div>
+    <p class="text-sm text-ink/50 mt-4 italic">
+      Реальные фото появятся после первого интенсива. Сейчас — честно: ещё не было.
+    </p>
+  </section>
+
+  <!-- ЦЕНА + ЧТО ВХОДИТ -->
+  <section class="bg-bordo text-cream py-20 sm:py-28">
+    <div class="container-narrow grid lg:grid-cols-2 gap-12 items-center">
+      <div>
+        <div class="text-cream/70 uppercase tracking-widest text-sm font-semibold mb-4">Цена за участие</div>
+        <div class="font-display text-6xl sm:text-8xl font-bold leading-none mb-4 whitespace-nowrap tracking-tight">
+          3 500&nbsp;<span class="text-cream/90">₽</span>
+        </div>
+        <p class="text-xl text-cream/80">За пару — ты и твоя собака. Без апсейлов.</p>
+      </div>
+      <div>
+        <h3 class="font-display text-2xl font-semibold mb-6 text-cream/90">Что входит:</h3>
+        <ul class="space-y-3">
+          {included.map((item) => (
+            <li class="flex items-start gap-3">
+              <PawPrint class="w-5 h-5 text-cream/90 mt-1 flex-shrink-0" />
+              <span class="text-lg">{item}</span>
+            </li>
+          ))}
+        </ul>
+        <div class="mt-6 text-sm text-cream/60 border-t border-cream/20 pt-4">
+          <span class="placeholder-tag !bg-cream/10 !text-cream/80 !border-cream/30">P-03</span>
+          <span class="ml-2">состав «что входит» уточняется у Надежды — финальный список будет тут</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- КОГДА И ГДЕ -->
+  <section class="container-narrow py-20 sm:py-28">
+    <h2 class="h-section mb-12">Когда и где</h2>
+    <div class="grid sm:grid-cols-2 gap-8">
+      <div class="border-2 border-ink/10 rounded-2xl p-8">
+        <div class="text-bordo text-sm font-semibold uppercase tracking-widest mb-2">Дата и время</div>
+        <div class="font-display text-4xl sm:text-5xl font-bold mb-2">14 июня</div>
+        <div class="text-xl text-ink/70 mb-1">2026, суббота</div>
+        <div class="text-lg text-ink/60">
+          начало в {START_TIME} · длится {DURATION}
+          <div class="mt-2"><span class="placeholder-tag">P-05, P-07</span></div>
+        </div>
+      </div>
+      <div class="border-2 border-ink/10 rounded-2xl p-8">
+        <div class="text-bordo text-sm font-semibold uppercase tracking-widest mb-2">Место</div>
+        <div class="font-display text-2xl font-semibold mb-2">{ADDRESS}</div>
+        <div class="text-lg text-ink/60 mb-2">
+          до {SPOTS_TOTAL} пар · уютное камерное пространство
+        </div>
+        <div><span class="placeholder-tag">P-01, P-06</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ОБ АВТОРЕ -->
+  <section class="bg-cream py-20 sm:py-28">
+    <div class="container-narrow grid lg:grid-cols-12 gap-12 items-start">
+      <div class="lg:col-span-4">
+        <div class="aspect-square rounded-3xl bg-bordo/10 border-2 border-dashed border-bordo/40 flex flex-col items-center justify-center text-bordo/70 gap-3">
+          <PawPrint class="w-14 h-14 opacity-60" />
+          <span class="placeholder-tag">P-17c</span>
+          <span class="text-sm">фото Надежды</span>
+        </div>
+      </div>
+      <div class="lg:col-span-8">
+        <div class="text-bordo text-sm font-semibold uppercase tracking-widest mb-3">Об авторе</div>
+        <h2 class="font-display text-3xl sm:text-4xl font-semibold mb-6 tracking-tight">Привет, я Надежда</h2>
+        <div class="text-ink/80 space-y-4 max-w-xl text-lg">
+          <p>Администратор <strong>Doggy Yoggy</strong>. castom.ily — мой проект.</p>
+          <p>Один день, одна вещь, твоя собака.</p>
+        </div>
+        <div class="mt-6 text-xs text-ink/40">
+          <span class="placeholder-tag">P-17b</span>
+          <span class="ml-2">пришлю Надежде на правку — добавим 1 живую деталь от неё</span>
+        </div>
+        <div class="mt-10 pt-8 border-t border-ink/10 flex items-center gap-4 text-sm text-ink/60">
+          <span>при поддержке</span>
+          <span class="font-display font-bold text-base text-ink">Doggy Yoggy</span>
+          <span class="placeholder-tag">P-13</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="container-narrow py-20 sm:py-28">
+    <h2 class="h-section mb-12">Частые вопросы</h2>
+    <div class="space-y-3">
+      {faqs.map((f) => (
+        <details class="group border-2 border-ink/10 rounded-2xl p-6 hover:border-bordo/40 transition-colors">
+          <summary class="cursor-pointer flex items-center justify-between gap-4 font-display text-xl font-semibold list-none">
+            <span>{f.q}</span>
+            <span class="text-bordo text-2xl group-open:rotate-45 transition-transform">+</span>
+          </summary>
+          <p class="mt-4 text-ink/75 text-lg leading-relaxed">{f.a}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="container-narrow pb-20 sm:pb-28">
+    <div class="bg-ink text-cream rounded-3xl p-10 sm:p-16 text-center">
+      <h2 class="font-display text-4xl sm:text-6xl font-bold mb-6">
+        Лапки твоего пса.<br />
+        Твоя футболка. <span class="text-bordo-light">Один день.</span>
+      </h2>
+      <p class="text-xl text-cream/70 mb-10 max-w-2xl mx-auto">
+        14 июня · Воронеж · осталось {SPOTS_LEFT} из {SPOTS_TOTAL} мест.
+      </p>
+      <a href={TG_PLACEHOLDER} class="inline-flex btn-primary bg-cream text-ink hover:bg-bordo hover:text-cream">
+        Написать в Telegram →
+      </a>
+      <div class="mt-4 text-xs text-cream/40">
+        <span class="placeholder-tag !bg-cream/10 !text-cream/80 !border-cream/30">P-02</span>
+        <span class="ml-2">Telegram — заглушка, нужен реальный @юзернейм</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ФУТЕР -->
+  <footer class="border-t border-ink/10 py-10">
+    <div class="container-narrow flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+      <div class="text-bordo">
+        <Wordmark size="sm" />
+      </div>
+      <div class="text-sm text-ink/60 space-y-1 sm:text-right">
+        <div>Воронеж · 14 июня 2026 · 3500 ₽</div>
+        <div>При поддержке Doggy Yoggy <span class="placeholder-tag ml-2">P-13</span></div>
+        <div class="text-ink/40">© castom.ily 2026</div>
+      </div>
+    </div>
+  </footer>
+</Base>

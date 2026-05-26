@@ -1,0 +1,94 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-cream text-ink font-sans;
+    background-image:
+      radial-gradient(circle at 90% 10%, rgba(122, 31, 43, 0.06) 0, transparent 40%),
+      radial-gradient(circle at 5% 80%, rgba(122, 31, 43, 0.04) 0, transparent 40%);
+  }
+}
+
+@layer components {
+  .container-narrow {
+    @apply max-w-5xl mx-auto px-5 sm:px-8;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-4 rounded-full bg-bordo text-cream font-semibold text-base sm:text-lg hover:bg-bordo-dark transition-colors;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-4 rounded-full border-2 border-ink text-ink font-semibold hover:bg-ink hover:text-cream transition-colors;
+  }
+  .placeholder-tag {
+    @apply inline-block px-2 py-0.5 text-xs font-mono uppercase tracking-wider bg-bordo/10 text-bordo border border-bordo/30 rounded;
+  }
+  .placeholder-block {
+    @apply border-2 border-dashed border-bordo/40 bg-bordo/5 text-bordo/80 italic;
+  }
+  .h-section {
+    @apply font-display text-3xl sm:text-5xl font-semibold tracking-tight;
+  }
+  .paint-splash {
+    background-image: radial-gradient(ellipse at center, var(--splash-color, #7A1F2B) 0%, transparent 70%);
+  }
+}
+
+/* Wordmark with dog ears */
+.wordmark {
+  font-family: 'Unbounded', system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.wordmark .letter-with-ear {
+  position: relative;
+  display: inline-block;
+}
+.wordmark .letter-with-ear::before,
+.wordmark .letter-with-ear::after {
+  content: '';
+  position: absolute;
+  top: -0.35em;
+  width: 0.32em;
+  height: 0.42em;
+  background: currentColor;
+  border-radius: 50% 50% 30% 30% / 70% 70% 30% 30%;
+}
+.wordmark .letter-with-ear::before {
+  left: -0.05em;
+  transform: rotate(-22deg);
+}
+.wordmark .letter-with-ear::after {
+  right: -0.05em;
+  transform: rotate(22deg);
+}
+.wordmark .dot {
+  display: inline-block;
+  width: 0.5em;
+  height: 0.5em;
+  position: relative;
+  margin: 0 0.05em;
+}
+.wordmark .dot::after {
+  content: '';
+  position: absolute;
+  inset: 30% 25% 0 25%;
+  background: currentColor;
+  border-radius: 60% 60% 50% 50% / 70% 70% 40% 40%;
+}
+.wordmark .dot::before {
+  content: '';
+  position: absolute;
+  inset: 0 30% 60% 30%;
+  background: currentColor;
+  border-radius: 50%;
+  box-shadow:
+    -0.45em 0.25em 0 -0.08em currentColor,
+    0.45em 0.25em 0 -0.08em currentColor;
+}
